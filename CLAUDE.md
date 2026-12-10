@@ -24,7 +24,7 @@ The coaching website for Gautam Pothineni (Coached by PondiExpress), replacing t
 ## Prices (src/_data/site.json)
 - Running & Hyrox: ₹6,000 / ₹16,500 / ₹30,000 / ₹54,000 for 1 / 3 / 6 / 12 months.
 - Triathlon: ₹8,000 / ₹22,000 / ₹40,000 / ₹72,000.
-- Stripe payment links for both are in site.json, but online payment is paused (`site.onlinePayments: false`, Dec 2026) while Stripe verification is pending. Plan buttons open WhatsApp with the plan prefilled; payment is by UPI or bank transfer. Set `onlinePayments` to true to bring the Subscribe buttons back. Never publish bank account details on the site.
+- Payments: Razorpay Standard Checkout (`functions/api/create-order.js`, `functions/api/verify-payment.js`, `src/js/checkout.js`). It switches on by itself when `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` are set in Cloudflare (test keys on Preview, live keys on Production; redeploy after changing). Prices are read from site.json on the server. Without keys the plan buttons fall back to WhatsApp sign-up, paid by UPI or bank transfer. No Razorpay IP whitelist: orders are created from Cloudflare, whose IPs change. Stripe links are kept in site.json but unused (`onlinePayments: false`) after Stripe's verification stalled in Dec 2026. Never put keys in the repo or bank account details on the site.
 
 ## Booking calls
 - Google Calendar appointment schedule (`site.googleBooking`, short link https://calendar.app.google/AvJo1LqW9PgvkTWg8) is embedded on the Plans page. Calendly (`site.calendly`) is only used if `googleBooking` is empty.
