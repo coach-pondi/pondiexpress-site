@@ -31,7 +31,7 @@ hideBand: true
         {%- if site.onlinePayments and o.stripe %}
         <a class="btn btn-primary" href="{{ o.stripe }}">Subscribe</a>
         {%- else %}
-        <a class="btn btn-primary" href="{{ site.whatsapp }}?text={{ ('Hi Gautam, I would like to sign up for the ' + group.label + ' coaching, ' + o.label + ' plan.') | urlencode }}" rel="noopener">Sign up on WhatsApp</a>
+        <a class="btn btn-primary" data-plan="{{ key }}-{{ o.months }}" href="{{ site.whatsapp }}?text={{ ('Hi Gautam, I would like to sign up for the ' + group.label + ' coaching, ' + o.label + ' plan.') | urlencode }}" rel="noopener">Sign up on WhatsApp</a>
         {%- endif %}
       </div>
       {%- endfor %}
@@ -39,7 +39,10 @@ hideBand: true
   </div>
   {%- endfor %}
   {%- if not site.onlinePayments %}
-  <p class="pay-note">Payment is by UPI or bank transfer. Message me on WhatsApp, call {{ site.phone }} or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>, and I'll send you the details along with your plan start date.</p>
+  <p class="pay-status" id="pay-status" role="status" aria-live="polite" hidden></p>
+  <p class="pay-note" data-when="offline">Payment is by UPI or bank transfer. Message me on WhatsApp, call {{ site.phone }} or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>, and I'll send you the details along with your plan start date.</p>
+  <p class="pay-note" data-when="online" hidden>Pay securely through Razorpay by UPI, card or net banking. After you pay, I'll message you to set a start date. Prefer a bank transfer? <a href="{{ site.whatsapp }}" rel="noopener">Message me on WhatsApp</a>, call {{ site.phone }} or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  <script src="/js/checkout.js?v={{ build.version }}" defer></script>
   {%- endif %}
 </div></section>
 
