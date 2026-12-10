@@ -9,6 +9,9 @@
   "googleBooking": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2GCshe3i2dneWAxdsrERKjMsCyjmSr9BeimGhsmUXSdds9CIbivgy85mGq6gmIdT38XRgf5h1W",
   "instagram": "https://www.instagram.com/pondiexpress/",
   "strava": "https://www.strava.com/athletes/13973790",
+  "address": "G1, Nirvana Apartment, MLA Colony, Road No 12, Banjara Hills, Hyderabad 500034, Telangana, India",
+  "turnstileSiteKey": "0x4AAAAAAF-RsNEK0wZfuCvt",
+  "onlinePayments": false,
   "plans": {
     "run": {
       "label": "Running & Hyrox",
@@ -68,7 +71,5 @@
         }
       ]
     }
-  },
-  "address": "G1, Nirvana Apartment, MLA Colony, Road No 12, Banjara Hills, Hyderabad 500034, Telangana, India",
-  "turnstileSiteKey": "0x4AAAAAAF-RsNEK0wZfuCvt"
+  }
 }

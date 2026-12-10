@@ -28,16 +28,19 @@ hideBand: true
         <p class="amt">{{ o.price | inr }}</p>
         <p class="per">{% if o.months > 1 %}{{ (o.price / o.months) | round | inr }} a month{% else %}Billed monthly{% endif %}</p>
         <p class="save">{% if save > 0 %}Save {{ save }}%{% endif %}</p>
-        {%- if o.stripe %}
+        {%- if site.onlinePayments and o.stripe %}
         <a class="btn btn-primary" href="{{ o.stripe }}">Subscribe</a>
         {%- else %}
-        <a class="btn btn-ghost" href="#call">Book a free call to sign up</a>
+        <a class="btn btn-primary" href="{{ site.whatsapp }}?text={{ ('Hi Gautam, I would like to sign up for the ' + group.label + ' coaching, ' + o.label + ' plan.') | urlencode }}" rel="noopener">Sign up on WhatsApp</a>
         {%- endif %}
       </div>
       {%- endfor %}
     </div>
   </div>
   {%- endfor %}
+  {%- if not site.onlinePayments %}
+  <p class="pay-note">Payment is by UPI or bank transfer. Message me on WhatsApp, call {{ site.phone }} or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>, and I'll send you the details along with your plan start date.</p>
+  {%- endif %}
 </div></section>
 
 <section><div class="wrap">
